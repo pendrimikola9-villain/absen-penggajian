@@ -1,61 +1,91 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - Upahku</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upahku - Aplikasi HR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .sidebar-item:hover { background-color: #F1F5F9; color: #067451; }
+        .sidebar-active { background-color: #F1F5F9; color: #067451; font-weight: 600; border-right: 4px solid #067451; }
+        .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    </style>
 </head>
-<body class="bg-gray-100 font-sans antialiased">
-    <div class="flex min-h-screen">
-        <aside class="w-64 bg-white border-r border-gray-200 fixed h-full transition-all">
-            <div class="p-6">
-                <div class="flex items-center gap-2 text-emerald-600 font-bold text-xl mb-10">
-                    <div class="bg-emerald-600 p-1.5 rounded-lg">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <span>Upahku</span>
-                </div>
+<body class="flex min-h-screen">
 
-                <nav class="space-y-1">
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Menu Utama</p>
-                    <a href="#" class="flex items-center gap-3 p-3 bg-emerald-50 text-emerald-600 rounded-xl font-medium">
-                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                         Dashboard
-                    </a>
-                    
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mt-6 mb-4">Presensi</p>
-                    <a href="#" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-50 rounded-xl transition">
-                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                         Rekap Absensi
-                    </a>
-
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mt-6 mb-4">Master Data</p>
-                    <a href="#" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-50 rounded-xl transition">
-                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                         Cabang
-                    </a>
-                </nav>
-            </div>
-        </aside>
-
-        <main class="flex-1 ml-64">
-            <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center sticky top-0 z-10">
-                <h2 class="font-semibold text-xl text-gray-800">Dashboard</h2>
-                <div class="flex items-center gap-4">
-                    <span class="text-sm text-gray-600">{{ Auth::user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-sm text-red-500 font-semibold">Logout</button>
-                    </form>
-                </div>
-            </header>
-
-            <div class="p-8">
-                {{ $slot }}
-            </div>
-        </main>
+    <aside class="w-64 bg-[#F0FDF4] border-r border-green-100 flex flex-col hidden lg:flex fixed h-full z-40">
+    <div class="p-6 flex items-center gap-3">
+        <div class="bg-[#067451] p-1.5 rounded-lg text-white">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xl font-bold text-gray-800">Upahku</span>
     </div>
-</body>
+
+    <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+        <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest">Menu Utama</p>
+        
+        <a href="{{ url('/dashboard') }}" class="{{ request()->is('dashboard') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="home" class="w-4 h-4"></i> Dashboard
+        </a>
+
+        <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest mt-4">Presensi</p>
+        
+        <a href="{{ route('presensi') }}" class="{{ request()->is('presensi*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="clock-3" class="w-4 h-4"></i> Status Presensi
+        </a>
+        <a href="{{ route('rekap') }}" class="{{ request()->is('rekap*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Rekap Absensi
+        </a>
+        <a href="{{ route('izin.cuti') }}" class="{{ request()->is('izin-cuti*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="calendar" class="w-4 h-4"></i> Izin / Cuti
+        </a>
+        <a href="{{ route('lembur.index') }}" class="{{ request()->is('lembur*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="briefcase" class="w-4 h-4"></i> Lembur
+        </a>
+
+        <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest mt-4">Keuangan</p>
+        
+        <a href="{{ route('slip-gaji') }}" class="{{ request()->is('slip-gaji*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Slip Gaji
+        </a>
+        <a href="{{ route('kasbon') }}" class="{{ request()->is('kasbon*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+            <i data-lucide="credit-card" class="w-4 h-4"></i> Kasbon / Pinjaman
+        </a>
+
+        @if(auth()->check() && trim(auth()->user()->role) == 'admin')
+            <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest mt-4">Master Data</p>
+<a href="{{ route('cabang.index') }}" class="{{ request()->is('cabang*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+    <i data-lucide="building-2" class="w-4 h-4"></i> Cabang
+</a>
+            <a href="#" class="text-gray-600 hover:bg-green-50 hover:text-[#067451] flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i> Jadwal Kerja
+            </a>
+             <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest mt-4">Admin</p>
+            <a href="#" class="text-gray-600 hover:bg-green-50 hover:text-[#067451] flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+                <i data-lucide="users" class="w-4 h-4"></i> Manajemen User
+            </a>
+        @endif
+    </nav>
+
+    <div class="p-4 border-t border-green-100">
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="flex items-center gap-3 p-3 text-red-500 font-bold text-sm w-full hover:bg-red-50 rounded-xl transition-all">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+            </button>
+        </form>
+    </div>
+</aside>
+
+    <main class="flex-1 lg:ml-64 p-6 lg:p-10 min-h-screen">
+        @yield('content')
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    @yield('scripts') </body>
 </html>
