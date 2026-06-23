@@ -60,13 +60,13 @@
 <a href="{{ route('cabang.index') }}" class="{{ request()->is('cabang*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
     <i data-lucide="building-2" class="w-4 h-4"></i> Cabang
 </a>
-            <a href="#" class="text-gray-600 hover:bg-green-50 hover:text-[#067451] flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
-                <i data-lucide="calendar-days" class="w-4 h-4"></i> Jadwal Kerja
-            </a>
+           <a href="{{ route('jadwal.index') }}" class="{{ request()->is('jadwal-kerja*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+    <i data-lucide="calendar-days" class="w-4 h-4"></i> Jadwal Kerja
+</a>
              <p class="px-2 py-4 text-[11px] font-bold text-green-700/60 uppercase tracking-widest mt-4">Admin</p>
-            <a href="#" class="text-gray-600 hover:bg-green-50 hover:text-[#067451] flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
-                <i data-lucide="users" class="w-4 h-4"></i> Manajemen User
-            </a>
+           <a href="{{ route('users.index') }}" class="{{ request()->is('manajemen-user*') ? 'bg-[#067451] text-white font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-[#067451]' }} flex items-center gap-3 p-3 rounded-xl text-sm transition-all">
+    <i data-lucide="users" class="w-4 h-4"></i> Manajemen User
+</a>
         @endif
     </nav>
 

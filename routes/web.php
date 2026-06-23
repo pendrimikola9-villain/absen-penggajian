@@ -11,6 +11,8 @@ use App\Http\Controllers\LemburController;
 use App\Http\Controllers\SlipGajiController;
 use App\Http\Controllers\KasbonController;
 use App\Http\Controllers\CabangController;
+use App\Http\Controllers\JadwalKerjaController;
+use App\Http\Controllers\ManageUserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -73,7 +75,38 @@ Route::get('/kasbon', [KasbonController::class, 'index'])->name('kasbon');
 Route::post('/kasbon/store', [KasbonController::class, 'store'])->name('kasbon.store');
 Route::post('/kasbon/status/{id}/{status}', [KasbonController::class, 'updateStatus'])->name('kasbon.status');
 
-Route::get('/cabang', [CabangController::class, 'index'])->name('cabang.index');
-Route::post('/cabang/store', [CabangController::class, 'store'])->name('cabang.store');
-Route::delete('/cabang/delete/{id}', [CabangController::class, 'destroy'])->name('cabang.delete');
-Route::put('/cabang/update/{id}', [CabangController::class, 'update'])->name('cabang.update');
+// Gerbang utama: Harus login (auth)
+Route::middleware(['auth'])->group(function () {
+    
+    // Gerbang kedua: Hanya untuk role Admin saja
+    Route::group(['middleware' => function ($request, $next) {
+        if (auth()->check() && trim(auth()->user()->role) !== 'admin') {
+            return redirect('/dashboard')->with('error', 'Anda tidak memiliki hak akses ke halaman tersebut!');
+        }
+        return $next($request);
+    }], function () {
+        
+        // ==========================================
+        // ROUTE MASTER DATA JADWAL KERJA
+        // ==========================================
+        Route::get('/jadwal-kerja', [JadwalKerjaController::class, 'index'])->name('jadwal.index');
+        Route::post('/jadwal-kerja/store', [JadwalKerjaController::class, 'store'])->name('jadwal.store');
+        Route::delete('/jadwal-kerja/delete/{id}', [JadwalKerjaController::class, 'destroy'])->name('jadwal.delete');
+        Route::post('/jadwal-kerja/toggle/{id}', [JadwalKerjaController::class, 'toggleStatus'])->name('jadwal.toggle');
+        
+        // ==========================================
+        // ROUTE MASTER DATA CABANG (PINDAH KE SINI)
+        // ==========================================
+        Route::get('/cabang', [CabangController::class, 'index'])->name('cabang.index');
+        Route::post('/cabang/store', [CabangController::class, 'store'])->name('cabang.store');
+        Route::put('/cabang/update/{id}', [CabangController::class, 'update'])->name('cabang.update');
+        Route::delete('/cabang/delete/{id}', [CabangController::class, 'destroy'])->name('cabang.delete');
+
+        // Gabungkan di dalam Route::group middleware admin yang sudah ada kemarin:
+Route::get('/manajemen-user', [ManageUserController::class, 'index'])->name('users.index');
+Route::post('/manajemen-user/store', [ManageUserController::class, 'store'])->name('users.store');
+Route::delete('/manajemen-user/delete/{id}', [ManageUserController::class, 'destroy'])->name('users.delete');
+        
+    });
+    
+});
