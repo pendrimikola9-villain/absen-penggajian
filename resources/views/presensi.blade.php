@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <!-- HEADER PRESENSI -->
     <div class="bg-[#00B69B] text-white p-8 rounded-3xl mb-8 card-shadow relative overflow-hidden">
         <div class="relative z-10">
             <h1 class="text-2xl font-black mb-1">Presensi Masuk</h1>
@@ -9,15 +10,14 @@
         <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full"></div>
     </div>
 
+    <!-- JAM REALTIME -->
     <div class="text-center mb-10 flex flex-col items-center">
         <div id="realtime-clock" class="text-6xl font-black text-gray-900 tracking-tighter mb-2">00.00.00</div>
         <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-6">Waktu Saat Ini</p>
-        <div class="bg-red-100 text-red-600 px-5 py-2 rounded-full flex items-center gap-2 text-sm font-semibold">
-            <span>🕒</span> Terlambat 140 menit
-        </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- LOKASI GPS -->
         <div class="bg-white p-6 rounded-3xl border border-gray-100 card-shadow flex flex-col gap-5">
             <div class="flex items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
@@ -43,20 +43,34 @@
             </div>
         </div>
 
+        <!-- WEBCAM & PRATINJAU FOTO -->
         <div class="bg-white p-6 rounded-3xl border border-gray-100 card-shadow flex flex-col gap-4">
-            <div class="flex items-center gap-4">
-                <div class="bg-gray-100 text-gray-500 p-4 rounded-2xl flex items-center justify-center">
-                    <i data-lucide="camera" class="w-6 h-6"></i>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="bg-gray-100 text-gray-500 p-4 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="camera" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Foto Selfie</h3>
                 </div>
-                <h3 class="text-lg font-bold text-gray-800">Foto Selfie</h3>
+                <span id="photo-status" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-600">
+                    Belum Ambil Foto
+                </span>
             </div>
-            <div id="webcam-container" class="flex-1 bg-black rounded-3xl overflow-hidden min-h-[250px]"></div>
-            <button onclick="takeSnapshot()" class="w-full py-2 bg-gray-800 text-white rounded-xl text-sm font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
-                <i data-lucide="aperture" class="w-4 h-4"></i> Ambil Foto 
-            </button>
+            
+            <div id="webcam-container" class="flex-1 bg-black rounded-3xl overflow-hidden min-h-[250px] flex items-center justify-center"></div>
+            
+            <div class="flex gap-2">
+                <button onclick="takeSnapshot()" class="flex-1 py-3 bg-gray-800 text-white rounded-xl text-sm font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="aperture" class="w-4 h-4"></i> Ambil Foto 
+                </button>
+                <button onclick="resetCamera()" id="btn-reset" class="hidden px-4 py-3 bg-gray-100 text-gray-600 rounded-xl text-sm font-bold hover:bg-gray-200 transition-all">
+                    Ulangi
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- CATATAN & SUBMIT -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white p-6 rounded-3xl border border-gray-100 card-shadow">
             <label class="block text-sm font-semibold text-gray-700 mb-3">Catatan (Opsional)</label>
@@ -74,53 +88,95 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/webcamjs/1.0.26/webcam.min.js"></script>
 
     <script>
-        // --- 1. FUNGSI JAM REALTIME ---
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // 1. SKRIP JAM REALTIME
         function updateTime() {
             const now = new Date();
             const jam = String(now.getHours()).padStart(2, '0');
             const menit = String(now.getMinutes()).padStart(2, '0');
             const detik = String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('realtime-clock').innerText = `${jam}.${menit}.${detik}`;
+            
+            const clockEl = document.getElementById('realtime-clock');
+            if(clockEl) clockEl.innerText = `${jam}.${menit}.${detik}`;
+            
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('realtime-date').innerText = now.toLocaleDateString('id-ID', options);
+            const dateEl = document.getElementById('realtime-date');
+            if(dateEl) dateEl.innerText = now.toLocaleDateString('id-ID', options);
         }
         setInterval(updateTime, 1000);
         updateTime();
 
-        // --- 2. FUNGSI GEOLOCATION (GPS) ---
+        // 2. SKRIP GEOLOKASI GPS
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function(position) {
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
-                document.getElementById('location-display').innerText = `${lat}, ${lng}`;
+                const locEl = document.getElementById('location-display');
+                if(locEl) locEl.innerText = `${lat}, ${lng}`;
             }, function(error) {
-                alert("Gagal mengambil lokasi: " + error.message);
+                alert("Gagal mengambil lokasi GPS: " + error.message);
             });
         }
 
-        // --- 3. FUNGSI WEBCAM (SELFIE) ---
-        Webcam.set({
-            width: 400,
-            height: 300,
-            image_format: 'jpeg',
-            jpeg_quality: 90,
-            flip_horiz: true
-        });
-        Webcam.attach('#webcam-container');
+      // CONFIG WEBCAM (Ubah flip_horiz jadi false)
+Webcam.set({
+    width: 400,
+    height: 300,
+    image_format: 'jpeg',
+    jpeg_quality: 90,
+    flip_horiz: false // <--- Diubah jadi false agar tidak double mirror
+});
+Webcam.attach('#webcam-container');
 
-        var image_data = ""; // Variable penampung foto
+var image_data = "";
 
-        function takeSnapshot() {
-            Webcam.snap(function(data_uri) {
-                image_data = data_uri; // Simpan foto ke variable
-                alert("Foto berhasil diambil!");
-            });
+function takeSnapshot() {
+    Webcam.snap(function(data_uri) {
+        image_data = data_uri;
+        
+        // Tampilkan hasil jepretan langsung di container tanpa double image
+        document.getElementById('webcam-container').innerHTML = '<img src="' + data_uri + '" class="w-full h-full object-cover rounded-3xl"/>';
+        
+        // Ubah status badge
+        const statusEl = document.getElementById('photo-status');
+        if(statusEl) {
+            statusEl.innerText = 'Foto Berhasil Diambil';
+            statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600';
         }
+        
+        // Tampilkan tombol ulangi
+        const btnReset = document.getElementById('btn-reset');
+        if(btnReset) btnReset.classList.remove('hidden');
+    });
+}
 
-        // --- 4. FUNGSI SUBMIT KE DATABASE ---
+function resetCamera() {
+    image_data = "";
+    
+    // Kembalikan webcam ke mode kamera live
+    document.getElementById('webcam-container').innerHTML = '';
+    Webcam.attach('#webcam-container');
+    
+    // Reset status badge
+    const statusEl = document.getElementById('photo-status');
+    if(statusEl) {
+        statusEl.innerText = 'Belum Ambil Foto';
+        statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-600';
+    }
+    
+    // Sembunyikan tombol ulangi
+    const btnReset = document.getElementById('btn-reset');
+    if(btnReset) btnReset.classList.add('hidden');
+}
+        // 4. SKRIP SUBMIT DATA PRESENSI VIA AJAX
         function submitPresensi() {
             if (image_data == "") {
-                alert("Silakan ambil foto selfie terlebih dahulu!");
+                alert("Silakan ambil foto selfie terlebih dahulu sebelum submit!");
                 return;
             }
 
@@ -142,8 +198,8 @@
             .then(response => response.json())
             .then(data => {
                 if(data.success) {
-                    alert("Presensi Berhasil Disimpan!");
-                    window.location.href = "{{ url('/dashboard') }}";
+                    alert(data.success);
+                    window.location.href = "{{ url('/rekap-absensi') }}";
                 } else {
                     alert("Gagal: " + (data.error || "Terjadi kesalahan"));
                 }

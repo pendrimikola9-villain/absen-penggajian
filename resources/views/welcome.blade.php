@@ -3,203 +3,352 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upahku - Sistem Presensi & Penggajian Modern</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Upahku | Sistem Presensi & Penggajian Modern</title>
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
         }
-        .bg-pattern {
-            background-color: #F0FDF4;
-            background-image: radial-gradient(#00B69B 0.5px, transparent 0.5px), radial-gradient(#00B69B 0.5px, #F0FDF4 0.5px);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
-            opacity: 0.3;
+
+        .bg-upahku-gradient {
+            background: radial-gradient(circle at 50% -20%, rgba(0, 182, 155, 0.15), rgba(248, 250, 252, 0) 70%),
+                        radial-gradient(circle at 100% 50%, rgba(6, 116, 81, 0.08), rgba(248, 250, 252, 0) 50%);
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f172a 30%, #00B69B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .badge-status {
+            background: rgba(0, 182, 155, 0.1);
+            color: #067451;
+            border: 1px solid rgba(0, 182, 155, 0.3);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        .card-upahku {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .card-upahku:hover {
+            border-color: #00B69B;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 182, 155, 0.12);
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(0, 182, 155, 0.1);
+            color: #00B69B;
+            border: 1px solid rgba(0, 182, 155, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #067451;
+        }
+
+        .btn-upahku {
+            background-color: #067451;
+            color: #ffffff;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-upahku:hover {
+            background-color: #045239;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(6, 116, 81, 0.25);
+        }
+
+        .btn-outline-upahku {
+            border: 2px solid #00B69B;
+            color: #00B69B;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-upahku:hover {
+            background-color: #00B69B;
+            color: #ffffff;
+        }
+
+        .footer-custom {
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            background: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
         }
     </style>
 </head>
-<body class="bg-[#F8FAFC] min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<body>
 
-    <!-- Efek Dekorasi Background -->
-    <div class="absolute inset-0 bg-pattern -z-10"></div>
-    <div class="absolute -top-40 -right-40 w-96 h-96 bg-[#00B69B]/10 rounded-full filter blur-3xl -z-10"></div>
-    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-[#067451]/10 rounded-full filter blur-3xl -z-10"></div>
-
-    <!-- NAVBAR ATAS -->
-    <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-10">
-        <div class="flex items-center gap-2.5">
-            <div class="bg-[#067451] p-2 rounded-xl text-white shadow-sm">
-                <i data-lucide="clock" class="w-5 h-5"></i>
+    <!-- Navbar Minimalis -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
+        <div class="container py-1">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-dark" href="#">
+                <i class="bi bi-clock-history text-emerald fs-3" style="color: #00B69B;"></i> UPAHKU
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link text-secondary fw-semibold" href="#fitur">Keunggulan</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary fw-semibold" href="#modul">Modul Utama</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary fw-semibold" href="#statistik">Statistik</a></li>
+                    @auth
+                        <li class="nav-item">
+                            <a class="btn btn-upahku fw-bold px-4 rounded-pill" href="{{ url('/dashboard') }}">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="btn btn-outline-upahku fw-bold px-4 rounded-pill me-2" href="{{ route('login') }}">
+                                Masuk Portal
+                            </a>
+                        </li>
+                    @endauth
+                </ul>
             </div>
-            <span class="text-xl font-black text-gray-800 tracking-tight">Upahku</span>
         </div>
-        
-        <div class="flex items-center gap-4">
-            @if (Route::has('login'))
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-5 mt-5 bg-upahku-gradient">
+        <div class="container py-5 text-center">
+            <div class="d-inline-flex align-items-center gap-2 badge-status mb-4">
+                <span class="spinner-grow spinner-grow-sm" style="color: #00B69B;" role="status"></span>
+                GEOFENCING & PAYROLL AUTOMATION ENGINE ACTIVE
+            </div>
+            
+            <h1 class="hero-title mb-3 mx-auto" style="max-width: 900px;">
+                Infrastruktur Presensi & Penggajian Karyawan Modern
+            </h1>
+            
+            <p class="text-secondary fs-5 mb-5 mx-auto" style="max-width: 720px; line-height: 1.6;">
+                Platform terpadu pengelolaan absensi berbasis lokasi GPS, manajemen jadwal kerja fleksibel, pengajuan izin/cuti otomatis, hingga pencetakan slip gaji transparan.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
                 @auth
-                    <a href="{{ url('/dashboard') }}" class="bg-[#067451] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md hover:bg-[#055e41] transition-all flex items-center gap-2">
-                        Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <a href="{{ url('/dashboard') }}" class="btn btn-upahku btn-lg fw-bold px-5 py-3 rounded-pill">
+                        Buka Dashboard Utama <i class="bi bi-arrow-right ms-2"></i>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-[#067451] hover:text-[#055e41] px-4 py-2.5 rounded-xl text-sm font-bold transition-all">
-                        Masuk
+                    <a href="{{ route('login') }}" class="btn btn-upahku btn-lg fw-bold px-5 py-3 rounded-pill">
+                        Akses Masuk Sistem <i class="bi bi-box-arrow-in-right ms-2"></i>
                     </a>
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="bg-[#00B69B] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md hover:bg-[#009b84] transition-all">
-                            Daftar Akun
-                        </a>
-                    @endif
                 @endauth
-            @endif
-        </div>
-    </header>
-
-    <!-- CONTENT HERO UTAMA -->
-    <main class="w-full max-w-7xl mx-auto px-6 flex-1 flex flex-col lg:flex-row items-center justify-center gap-12 z-10 py-8">
-        <!-- Sisi Kiri: Teks Promosi -->
-        <div class="flex-1 text-center lg:text-left space-y-6 max-w-2xl">
-            <div class="inline-flex items-center gap-2 bg-white border border-green-100 px-3 py-1.5 rounded-full text-xs font-bold text-[#067451] shadow-sm mx-auto lg:mx-0">
-                <span class="flex h-2 w-2 rounded-full bg-[#00B69B]"></span>
-                Sistem HR & Penggajian Internal
-            </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-800 leading-[1.15] tracking-tight">
-                Kelola Absensi & <br class="hidden sm:inline"><span class="text-[#00B69B]">Gaji Karyawan</span> Tanpa Ribet.
-            </h1>
-            <p class="text-sm sm:text-base text-gray-500 leading-relaxed max-w-lg mx-auto lg:mx-0">
-                Aplikasi absensi berbasis Geofencing radius cabang pintar, pengajuan cuti instan, lembur otomatis, hingga pemantauan slip gaji transparan dalam satu sistem terintegrasi.
-            </p>
-            <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <a href="{{ route('login') }}" class="bg-[#067451] text-white px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg shadow-green-900/10 hover:bg-[#055e41] hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i> Mulai Masuk Sistem
-                </a>
-                <button onclick="toggleModalFitur()" class="bg-white text-gray-700 border border-gray-200 px-8 py-3.5 rounded-xl text-sm font-bold hover:bg-gray-50 hover:text-gray-900 shadow-sm transition-all text-center">
-                    Lihat Fitur Utama
-                </button>
             </div>
         </div>
+    </section>
 
-        <!-- Sisi Kanan: Preview Card Minimalis -->
-        <div class="flex-1 w-full flex justify-center lg:justify-end">
-            <div class="bg-white p-6 rounded-3xl border border-gray-200/60 shadow-xl max-w-md w-full relative">
-                <div class="flex justify-between items-center mb-6">
-                    <div>
-                        <p class="text-xs text-gray-500 font-extrabold uppercase tracking-wider">Aktivitas Sistem</p>
-                        <h4 class="text-lg font-black text-gray-800">Ringkasan Upahku</h4>
+    <!-- Stat Counter Bar -->
+    <section id="statistik" class="py-4">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="card-upahku p-4">
+                        <div class="stat-number">100%</div>
+                        <div class="text-secondary small mt-1">Akurasi GPS Geofencing</div>
                     </div>
-                    <span class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider">Live Server</span>
                 </div>
-                
-                <div class="space-y-4">
-                    <div class="p-4 bg-[#F0FDF4] rounded-2xl border border-green-200 flex items-center justify-between shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <div class="p-2.5 bg-[#067451] text-white rounded-xl"><i data-lucide="building-2" class="w-4 h-4"></i></div>
-                            <div>
-                                <p class="text-xs text-gray-500 font-extrabold">DATA MASTER</p>
-                                <p class="text-sm font-black text-gray-800">Geofencing Cabang & Shift</p>
-                            </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-upahku p-4">
+                        <div class="stat-number">24/7</div>
+                        <div class="text-secondary small mt-1">Akses Portal Karyawan</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-upahku p-4">
+                        <div class="stat-number">0.00%</div>
+                        <div class="text-secondary small mt-1">Tingkat Kecurangan Absen</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card-upahku p-4">
+                        <div class="stat-number">Real-Time</div>
+                        <div class="text-secondary small mt-1">Kalkulasi Slip Gaji</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Sistem -->
+    <section id="fitur" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h6 class="text-uppercase fw-bold font-monospace" style="color: #00B69B;">Arsitektur Keamanan</h6>
+                <h2 class="fw-bold text-dark">Standar Operational HR & Payroll Tingkat Tinggi</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-upahku p-4 h-100">
+                        <div class="icon-box mb-4">
+                            <i class="bi bi-geo-alt-fill"></i>
                         </div>
-                        <i data-lucide="check-circle" class="w-4 h-4 text-[#00B69B]"></i>
+                        <h5 class="fw-bold text-dark mb-2">Presensi Geofencing Cabang</h5>
+                        <p class="text-secondary small mb-0">
+                            Pencatatan kehadiran karyawan terkunci otomatis berdasar koordinat lokasi kantor cabang dan batas radius yang presisi.
+                        </p>
                     </div>
+                </div>
 
-                    <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200/80 flex items-center justify-between shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <div class="p-2.5 bg-blue-500 text-white rounded-xl"><i data-lucide="file-text" class="w-4 h-4"></i></div>
-                            <div>
-                                <p class="text-xs text-gray-500 font-extrabold">KEUANGAN</p>
-                                <p class="text-sm font-black text-gray-800">Slip Gaji & Kasbon</p>
-                            </div>
+                <div class="col-md-4">
+                    <div class="card-upahku p-4 h-100">
+                        <div class="icon-box mb-4">
+                            <i class="bi bi-calendar-week-fill"></i>
                         </div>
-                        <i data-lucide="check-circle" class="w-4 h-4 text-[#00B69B]"></i>
+                        <h5 class="fw-bold text-dark mb-2">Manajemen Shift & Toleransi</h5>
+                        <p class="text-secondary small mb-0">
+                            Pengaturan jam masuk/pulang fleksibel dilengkapi kalkulasi otomatis menit keterlambatan serta aturan hari kerja.
+                        </p>
                     </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-extrabold">
-                    <span>Versi Aplikasi v1.0</span>
-                    <span class="text-[#067451]">Laravel 11 + Tailwind</span>
+                <div class="col-md-4">
+                    <div class="card-upahku p-4 h-100">
+                        <div class="icon-box mb-4">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Proteksi Role & Akses Aman</h5>
+                        <p class="text-secondary small mb-0">
+                            Pemisahan hak akses ketat antara Admin dan Karyawan untuk menjaga kerahasiaan data gaji serta master data perusahaan.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- MODAL POP-UP FITUR UTAMA -->
-    <div id="modal-fitur" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-4xl p-8 rounded-3xl shadow-2xl border border-gray-100 mx-4 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300" id="modal-content">
-            <div class="flex justify-between items-center mb-8">
-                <div>
-                    <h2 class="text-xl font-black text-gray-800">Satu Sistem, Banyak Solusi</h2>
-                    <p class="text-xs text-gray-400 mt-0.5">Jelajahi ekosistem modul pintar yang dirancang khusus untuk efisiensi perusahaan</p>
-                </div>
-                <button onclick="toggleModalFitur()" class="text-gray-400 hover:text-gray-600 bg-gray-50 p-2 rounded-full"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <!-- Modul Utama -->
+    <section id="modul" class="py-5 bg-upahku-gradient">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h6 class="text-uppercase fw-bold font-monospace" style="color: #00B69B;">Ekosistem Terintegrasi</h6>
+                <h2 class="fw-bold text-dark">Modul Operasional Utama</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Fitur 1 -->
-                <div class="p-5 bg-gray-50/50 border border-gray-100 rounded-2xl">
-                    <div class="w-10 h-10 bg-emerald-50 text-[#00B69B] rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <div class="row g-3">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-building-check fs-2" style="color: #067451;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Master Data Cabang</h6>
+                            <small class="text-secondary">Radius GPS & Plotting Lokasi</small>
+                        </div>
                     </div>
-                    <h3 class="text-sm font-black text-gray-800 mb-1">Geofencing Cabang</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Kunci koordinat lokasi kantor cabang dengan radius presensi presisi meter.</p>
                 </div>
-
-                <!-- Fitur 2 -->
-                <div class="p-5 bg-gray-50/50 border border-gray-100 rounded-2xl">
-                    <div class="w-10 h-10 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-clock-history fs-2" style="color: #00B69B;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Jadwal & Shift Kerja</h6>
+                            <small class="text-secondary">Jam Masuk, Pulang & Toleransi</small>
+                        </div>
                     </div>
-                    <h3 class="text-sm font-black text-gray-800 mb-1">Jadwal & Shift Kerja</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Kelola jam kerja fleksibel, reguler, toleransi telat, dan operasional hari.</p>
                 </div>
-
-                <!-- Fitur 3 -->
-                <div class="p-5 bg-gray-50/50 border border-gray-100 rounded-2xl">
-                    <div class="w-10 h-10 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-people-fill fs-2" style="color: #067451;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Manajemen User</h6>
+                            <small class="text-secondary">Data Karyawan & Hak Akses</small>
+                        </div>
                     </div>
-                    <h3 class="text-sm font-black text-gray-800 mb-1">Manajemen Kasbon</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Pengajuan pinjaman darurat karyawan terpantau dengan limitasi otomatis.</p>
                 </div>
-
-                <!-- Fitur 4 -->
-                <div class="p-5 bg-gray-50/50 border border-gray-100 rounded-2xl">
-                    <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="receipt" class="w-5 h-5"></i>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-file-earmark-text-fill fs-2" style="color: #00B69B;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Rekap & Izin Cuti</h6>
+                            <small class="text-secondary">Approval Workflow Interaktif</small>
+                        </div>
                     </div>
-                    <h3 class="text-sm font-black text-gray-800 mb-1">Slip Gaji Digital</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Kalkulasi upah, potongan absen, bonus lembur, cetak slip transparan.</p>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-wallet2 fs-2" style="color: #067451;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Manajemen Kasbon</h6>
+                            <small class="text-secondary">Pinjaman Darurat & Limitasi</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card-upahku p-3 d-flex align-items-center gap-3">
+                        <i class="bi bi-receipt-cutoff fs-2" style="color: #00B69B;"></i>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Slip Gaji Digital</h6>
+                            <small class="text-secondary">Rincian Upah & Potongan Absen</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- FOOTER BAWAH -->
-    <footer class="w-full border-t border-gray-100 bg-white py-5 text-center text-xs font-semibold text-gray-400 mt-auto">
-        &copy; {{ date('Y') }} Upahku. All Rights Reserved. Dev by Pendri Mikola.
+    <!-- Footer -->
+    <footer class="footer-custom py-4 text-center">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="text-start">
+                    <span class="fw-bold text-dark fs-5"><i class="bi bi-clock-history me-1" style="color: #00B69B;"></i> UPAHKU</span>
+                    <p class="text-secondary small mb-0 mt-1">Platform Sistem Presensi & Penggajian Karyawan &copy; {{ date('Y') }} Dev by Pendri Mikola</p>
+                </div>
+                <div class="badge-status">
+                    STATUS: SYSTEM ONLINE (100% OPERATIONAL)
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <!-- Inisialisasi Ikon & Logika Pop-Up -->
-    <script>
-        lucide.createIcons();
-
-        function toggleModalFitur() {
-            const modal = document.getElementById('modal-fitur');
-            const content = document.getElementById('modal-content');
-            if(modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                setTimeout(() => { modal.classList.remove('opacity-0'); content.classList.remove('scale-95'); }, 20);
-            } else {
-                modal.classList.add('opacity-0'); content.classList.add('scale-95');
-                setTimeout(() => modal.classList.add('hidden'), 300);
-            }
-        }
-    </script>
+    <!-- JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

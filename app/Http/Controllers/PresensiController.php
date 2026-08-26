@@ -15,50 +15,86 @@ class PresensiController extends Controller
         $tgl_presensi = date("Y-m-d");
         $jam = date("H:i:s");
         
-        // Menangkap data dari request
         $lokasi = $request->lokasi;
-        $image = $request->image; // Ini data foto base64
+        $image = $request->image;
         $catatan = $request->catatan;
 
-        // Proses simpan gambar
+        // Validasi Wajib Foto
+        if (!$image || $image == "") {
+            return response()->json(['error' => 'Silakan ambil foto selfie terlebih dahulu sebelum submit!'], 400);
+        }
+
+        // Proses simpan gambar base64
         $image_parts = explode(";base64,", $image);
+        if (count($image_parts) < 2) {
+            return response()->json(['error' => 'Format gambar tidak valid!'], 400);
+        }
+        
         $image_base64 = base64_decode($image_parts[1]);
         $nama_file = $user_id . "_" . time() . ".png";
         
-        // Simpan foto ke folder storage/app/public/presensi
+        // Simpan foto ke storage/app/public/presensi
         Storage::disk('public')->put('presensi/' . $nama_file, $image_base64);
 
-        // Simpan ke database
-        $simpan = Presensi::create([
-            'user_id' => $user_id,
-            'tgl_presensi' => $tgl_presensi,
-            'jam_in' => $jam,
-            'foto_in' => $nama_file,
-            'lokasi_in' => $lokasi,
-            'catatan' => $catatan
-        ]);
+        // Cek apakah sudah absen hari ini
+        $cek = Presensi::where('user_id', $user_id)
+            ->where('tgl_presensi', $tgl_presensi)
+            ->first();
 
-        if($simpan){
-            return response()->json(['success' => 'Berhasil absen!']);
+        if ($cek) {
+            // Absen Pulang
+            $update = $cek->update([
+                'jam_out' => $jam,
+                'foto_out' => $nama_file,
+                'lokasi_out' => $lokasi,
+            ]);
+
+            if ($update) {
+                return response()->json(['success' => 'Berhasil presensi pulang!']);
+            }
         } else {
-            return response()->json(['error' => 'Gagal absen!']);
+            // Absen Masuk
+            $simpan = Presensi::create([
+                'user_id' => $user_id,
+                'tgl_presensi' => $tgl_presensi,
+                'jam_in' => $jam,
+                'foto_in' => $nama_file,
+                'lokasi_in' => $lokasi,
+                'catatan' => $catatan
+            ]);
+
+            if ($simpan) {
+                return response()->json(['success' => 'Berhasil presensi masuk!']);
+            }
         }
+
+        return response()->json(['error' => 'Gagal menyimpan presensi!'], 500);
     }
 
-   public function rekap(Request $request)
-{
-    // Mengambil filter bulan & tahun (default bulan & tahun saat ini)
-    $bulan = $request->bulan ?: date("m");
-    $tahun = $request->tahun ?: date("Y");
-    $user_id = Auth::user()->id;
+    public function rekap(Request $request)
+    {
+        $bulan = $request->bulan ?: date("m");
+        $tahun = $request->tahun ?: date("Y");
+        $q = $request->q;
+        $user = Auth::user();
 
-    // Ambil data dari database
-    $rekap = \App\Models\Presensi::where('user_id', $user_id)
-        ->whereMonth('tgl_presensi', $bulan)
-        ->whereYear('tgl_presensi', $tahun)
-        ->orderBy('tgl_presensi', 'desc')
-        ->get();
+        // Mengambil data presensi beserta data Relasi User
+        $query = Presensi::with('user')
+            ->whereMonth('tgl_presensi', $bulan)
+            ->whereYear('tgl_presensi', $tahun);
 
-    return view('presensi.rekap', compact('rekap', 'bulan', 'tahun'));
-}
+        if (trim($user->role) == 'admin') {
+            if ($q) {
+                $query->whereHas('user', function($userQuery) use ($q) {
+                    $userQuery->where('name', 'like', '%' . $q . '%');
+                });
+            }
+        } else {
+            $query->where('user_id', $user->id);
+        }
+
+        $rekap = $query->orderBy('tgl_presensi', 'desc')->get();
+
+        return view('presensi.rekap', compact('rekap', 'bulan', 'tahun'));
+    }
 }
