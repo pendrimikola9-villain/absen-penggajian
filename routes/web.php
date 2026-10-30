@@ -11,20 +11,24 @@ use App\Http\Controllers\KasbonController;
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\JadwalKerjaController;
 use App\Http\Controllers\ManageUserController;
-use App\Http\Controllers\TaskController; // <-- TAMBAHKAN IMPORT INI
+use App\Http\Controllers\TaskController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-// ROUTE AUTHENTICATED USERS
+// ==========================================
+// ROUTE AUTHENTICATED USERS (Bisa diakses Karyawan & Admin)
+// ==========================================
 Route::middleware(['auth', 'verified'])->group(function () {
     
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Profile Management
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // Halaman Profil Saya (Bisa diakses Karyawan & Admin)
+    Route::get('/profile', function () {
+        return view('profile');
+    })->name('profile');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
@@ -54,7 +58,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/kasbon/store', [KasbonController::class, 'store'])->name('kasbon.store');
     Route::post('/kasbon/status/{id}/{status}', [KasbonController::class, 'updateStatus'])->name('kasbon.status');
 
-    // ROUTE TASK MANAGEMENT (Bisa diakses Karyawan & Admin)
+    // Route Task Management
     Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::patch('/tasks/{id}/status', [TaskController::class, 'updateStatus'])->name('tasks.updateStatus');
